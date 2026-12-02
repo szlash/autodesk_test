@@ -1,0 +1,105 @@
+{
+  "openapi" : "3.0.0",
+  "info" : {
+    "title" : "Simple API Template",
+    "description" : "This is an API template based on Simple API",
+    "contact" : {
+      "email" : "you@your-company.com"
+    },
+    "license" : {
+      "name" : "Apache 2.0",
+      "url" : "http://www.apache.org/licenses/LICENSE-2.0.html"
+    },
+    "version" : "1.0"
+  },
+  "servers" : [ {
+    "url" : "https://virtserver.swaggerhub.com/KJsOrganization/test1234/1.0",
+    "description" : "SwaggerHub API Auto Mocking"
+  } ],
+  "tags" : [ {
+    "name" : "admins",
+    "description" : "Secured Admin-only calls"
+  }, {
+    "name" : "developers",
+    "description" : "Operations available to regular developers"
+  }, {
+    "name" : "external",
+    "description" : "Operations avaible to external users"
+  } ],
+  "paths" : {
+    "/endPoint1" : {
+      "get" : {
+        "tags" : [ "developers", "admins", "external" ],
+        "description" : "",
+        "parameters" : [ {
+          "name" : "searchString",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/InventoryItem"
+                  }
+                }
+              }
+            }
+          },
+          "400" : { }
+        }
+      },
+      "post" : {
+        "tags" : [ "admins", "developers" ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/InventoryItem"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : { },
+          "400" : {
+            "description" : "invalid input, object invalid"
+          },
+          "409" : { }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "InventoryItem" : {
+        "required" : [ "date", "id", "manufacturer", "name" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid",
+            "example" : "d290f1ee-6c54-4b01-90e6-d701748f0851"
+          },
+          "name" : {
+            "type" : "string",
+            "example" : "text"
+          },
+          "date" : {
+            "type" : "string",
+            "format" : "date-time",
+            "example" : "2021-08-29T09:12:33.001Z"
+          }
+        }
+      }
+    }
+  }
+}
